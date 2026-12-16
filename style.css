@@ -1111,3 +1111,11 @@ img {
         height: 205px;
     }
 }
+
+.hero-line {
+    padding-right: 0.1em;
+}
+
+.hero-heading h1 {
+    letter-spacing: -0.065em;
+}
