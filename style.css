@@ -1116,6 +1116,19 @@ img {
     padding-right: 0.1em;
 }
 
+
+
 .hero-heading h1 {
-    letter-spacing: -0.065em;
+    letter-spacing: -0.045em;
+    overflow: visible;
+}
+
+.hero-line {
+    padding-right: 0.2em;
+    margin-right: -0.2em;
+}
+
+.hero-line > span {
+    padding-right: 0.2em;
+    overflow: visible;
 }
