@@ -1,3 +1,46 @@
+/* FONTS (self-hosted; SIL Open Font License, see fonts/OFL-*.txt) */
+
+/* Space Grotesk, latin-ext */
+@font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("fonts/space-grotesk-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Space Grotesk, latin */
+@font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("fonts/space-grotesk-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Space Mono, latin-ext */
+@font-face {
+    font-family: "Space Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/space-mono-400-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Space Mono, latin */
+@font-face {
+    font-family: "Space Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/space-mono-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
 /* GLOBAL */
 
 :root {
@@ -28,6 +71,10 @@ a {
     text-decoration: none;
 }
 
+img {
+    max-width: 100%;
+}
+
 button,
 input,
 textarea,
@@ -42,6 +89,14 @@ button {
 ::selection {
     background: #888;
     color: white;
+}
+
+/* Let grid and flex children shrink below their content width */
+.about > *,
+.contact-layout > *,
+.hero-heading > *,
+.service > * {
+    min-width: 0;
 }
 
 
@@ -59,10 +114,11 @@ button {
     padding: 25px var(--padding);
 }
 
+/* Looser than the big headings: at small sizes tighter tracking makes the I and D touch */
 .logo {
     font-size: 26px;
     font-weight: 700;
-    letter-spacing: -1.5px;
+    letter-spacing: -0.02em;
 }
 
 .nav-links {
@@ -108,7 +164,22 @@ button {
     font-size: clamp(80px, 14vw, 240px);
     font-weight: 700;
     line-height: 0.85;
-    letter-spacing: -0.085em;
+    letter-spacing: -0.045em;
+}
+
+/* Each title line masks its text for the slide-up reveal. The extra right
+   padding stops the tightly spaced last letter from being clipped. */
+.hero-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    padding-right: 0.2em;
+    margin-right: -0.2em;
+}
+
+.hero-line > span {
+    display: block;
+    padding-right: 0.2em;
 }
 
 .hero-heading p {
@@ -119,18 +190,17 @@ button {
 }
 
 
-/* HERO IMAGE PLACEHOLDER */
+/* HERO IMAGE */
 
 .hero-image {
     width: 100%;
     height: clamp(300px, 45vw, 750px);
-    background: transparent;
     border-radius: 12px 12px 0 0;
     position: relative;
     overflow: hidden;
     z-index: 1;
-    
 }
+
 .hero-image img {
     width: 100%;
     height: 100%;
@@ -139,15 +209,29 @@ button {
     display: block;
 }
 
-.hero-image::before {
-    content: "YOUR EYES — HERO IMAGE";
+/* "Book now" on the photo, bottom left, set in from the corner. Goes to the contact form. */
+.hero-cta {
     position: absolute;
-    top: 35%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: #777;
-    font-family: "Space Mono", monospace;
-    font-size: 12px;
+    left: clamp(20px, 4vw, 64px);
+    bottom: clamp(20px, 4vw, 64px);
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    padding: 16px 28px;
+    background: var(--black);
+    color: var(--white);
+    border: 1px solid var(--white);
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.hero-cta:hover,
+.hero-cta:focus-visible {
+    background: var(--white);
+    color: var(--black);
 }
 
 
@@ -159,10 +243,10 @@ button {
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 480px;
+    height: calc(clamp(300px, 45vw, 750px) * 0.64);
     background: var(--black);
     clip-path: polygon(
-        0 85%,
+        0 65%,
         21% 40%,
         64% 28%,
         100% 5%,
@@ -184,7 +268,6 @@ button {
     font-family: "Space Mono", monospace;
     font-size: 11px;
     text-transform: uppercase;
-    z-index: 2;
 }
 
 
@@ -192,6 +275,7 @@ button {
 
 .section {
     padding: 100px var(--padding);
+    min-height: 100svh;
 }
 
 .section-label {
@@ -217,6 +301,7 @@ button {
     font-size: 18px;
 }
 
+
 /* SELECTED WORK */
 
 .projects-grid {
@@ -227,11 +312,13 @@ button {
 
 .project-card {
     min-width: 0;
+    position: relative;
 }
 
+/* Same 11:6 shape as the screenshots (3960 x 2160), so they fill the frame */
 .project-image {
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 11 / 6;
     background: #161616;
     border: 1px solid #252525;
     border-radius: 10px;
@@ -240,30 +327,20 @@ button {
     transition: border-color 0.4s;
 }
 
-.project-image:empty::after {
-    content: "PROJECT PREVIEW";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-family: "Space Mono", monospace;
-    font-size: 12px;
-    color: #777;
-}
-
 .project-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top center;
     display: block;
-    transition: transform 0.6s ease;
-}
-
-.project-card:hover .project-image img {
-    transform: scale(1.04);
 }
 
 .project-card:hover .project-image {
+    border-color: #666;
+}
+
+/* Kept separate: browsers without :has() would otherwise drop the hover rule too */
+.project-card:has(a:focus-visible) .project-image {
     border-color: #666;
 }
 
@@ -310,24 +387,17 @@ button {
     border-color: white;
 }
 
+/* Stretch the ↗ link over the whole card, so the image and title are clickable too */
+.project-info a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
 .project-wide {
     grid-column: 1 / -1;
 }
 
-.project-wide .project-image {
-    aspect-ratio: 2.5 / 1;
-}
-
-@media (max-width: 700px) {
-    .projects-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .project-wide .project-image {
-        aspect-ratio: 16 / 10;
-    }
-}
 
 /* ABOUT */
 
@@ -335,6 +405,7 @@ button {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 80px;
+    align-content: center;
     border-top: 1px solid #252525;
 }
 
@@ -363,14 +434,8 @@ button {
     border: 1px solid #444;
     border-radius: 50px;
     font-size: 14px;
-    transition: 0.3s ease;
 }
 
-.skills span:hover {
-    background: white;
-    color: black;
-    border-color: white;
-}
 
 /* SERVICES */
 
@@ -389,11 +454,6 @@ button {
     gap: 30px;
     padding: 45px 0;
     border-bottom: 1px solid #333;
-    transition: background 0.3s ease;
-}
-
-.service:hover {
-    background: #101010;
 }
 
 .service span {
@@ -414,24 +474,6 @@ button {
     max-width: 580px;
 }
 
-.footer-links {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-}
-
-.footer-links a {
-    color: #ffffff;
-    font-size: 30px;
-    display: inline-flex;
-    transition: transform 0.3s ease,
-        opacity 0.3s ease;
-}
-
-.footer-links a:hover {
-    transform: translateY(-4px) scale(1.1);
-    opacity: 0.65;
-}
 
 /* CONTACT */
 
@@ -446,28 +488,11 @@ button {
     gap: 80px;
 }
 
-.contact-info>a {
+.contact-info > a {
     display: block;
     font-size: 28px;
     margin-bottom: 30px;
     overflow-wrap: anywhere;
-}
-
-.social-links {
-    display: flex;
-    flex-direction: column;
-    max-width: 400px;
-}
-
-.social-links a,
-.social-links button {
-    background: transparent;
-    color: white;
-    border: none;
-    border-bottom: 1px solid #333;
-    padding: 20px 0;
-    text-align: left;
-    font-size: 20px;
 }
 
 #contactForm {
@@ -497,6 +522,15 @@ button {
 
 #contactForm textarea {
     resize: vertical;
+}
+
+/* While nothing is chosen, show "Select a service" etc. in grey like a placeholder */
+#contactForm select:has(option[value=""]:checked) {
+    color: #888;
+}
+
+#contactForm select option {
+    color: var(--white);
 }
 
 #contactForm input:focus,
@@ -531,6 +565,12 @@ button {
     cursor: wait;
 }
 
+#formStatus {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
 
 /* FOOTER */
 
@@ -550,7 +590,7 @@ button {
 .footer-logo {
     font-size: clamp(30px, 5vw, 65px);
     font-weight: 700;
-    letter-spacing: -0.07em;
+    letter-spacing: -0.045em;
 }
 
 .footer-links {
@@ -560,14 +600,23 @@ button {
 }
 
 .footer-links a {
+    display: inline-flex;
+    color: var(--white);
     font-size: 32px;
-    color: white;
     transition: 0.3s ease;
 }
 
 .footer-links a:hover {
     transform: translateY(-5px);
     opacity: 0.6;
+}
+
+/* Inline SVG icons: 1em tall (32px), width follows each icon's viewBox */
+.footer-links svg {
+    display: block;
+    width: auto;
+    height: 1em;
+    fill: currentColor;
 }
 
 .footer-bottom {
@@ -582,27 +631,6 @@ button {
 }
 
 
-/* MOBILE */
-
-/* RESPONSIVE */
-
-#formStatus {
-    font-size: 14px;
-    line-height: 1.5;
-    margin-top: 10px;
-}
-
-img {
-    max-width: 100%;
-}
-
-.about>*,
-.contact-layout>*,
-.hero-heading>*,
-.service>* {
-    min-width: 0;
-}
-
 /* TABLETS */
 
 @media (max-width: 1024px) {
@@ -611,8 +639,10 @@ img {
         --padding: 32px;
     }
 
+    /* Full-screen sections leave big empty gaps on tall, narrow screens */
     .section {
         padding: 80px var(--padding);
+        min-height: 0;
     }
 
     .nav-links {
@@ -638,7 +668,6 @@ img {
     }
 
     .projects-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 35px 20px;
     }
 
@@ -687,6 +716,7 @@ img {
     }
 }
 
+
 /* PHONES */
 
 @media (max-width: 700px) {
@@ -723,9 +753,7 @@ img {
         padding: 20px 0;
     }
 
-    .nav-links.active,
-    .nav-links.open,
-    .menu-toggle[aria-expanded="true"]+.nav-links {
+    .nav-links.active {
         display: flex;
     }
 
@@ -753,12 +781,13 @@ img {
         height: 320px;
     }
 
+    .hero-cta {
+        padding: 13px 22px;
+        font-size: 15px;
+    }
+
     .hero::after {
-        height: 340px;
-        clip-path: polygon(0 78%,
-                100% 50%,
-                100% 100%,
-                0 100%);
+        height: 205px;
     }
 
     .hero-caption {
@@ -791,10 +820,6 @@ img {
     .projects-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 30px;
-    }
-
-    .project-wide .project-image {
-        aspect-ratio: 16 / 10;
     }
 
     .project-info h3 {
@@ -841,7 +866,7 @@ img {
         line-height: 1.7;
     }
 
-    .contact-info>a {
+    .contact-info > a {
         font-size: 20px;
         margin-bottom: 0;
     }
@@ -875,20 +900,14 @@ img {
     }
 }
 
+
 /* HERO ANIMATIONS */
 
 .navbar {
     animation: navReveal 0.8s ease both;
 }
 
-.hero-line {
-    display: block;
-    overflow: hidden;
-    padding-bottom: 0.08em;
-}
-
 .hero-line > span {
-    display: block;
     animation: titleReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -962,19 +981,6 @@ img {
 }
 
 
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .navbar,
-    .hero-line>span,
-    .hero-heading p,
-    .hero-image,
-    .hero-caption {
-        animation: none;
-    }
-}
-
 /* SCROLL ANIMATIONS */
 
 .reveal {
@@ -990,13 +996,10 @@ img {
     transform: translateY(0);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
+.project-card.reveal.active {
+    transform: none;
 }
+
 
 /* HOVER ANIMATIONS */
 
@@ -1031,104 +1034,35 @@ img {
         transform: translateX(6px);
     }
 
-    .contact-info>a {
+    .contact-info > a {
         transition: opacity 0.3s ease;
     }
 
-    .contact-info>a:hover {
+    .contact-info > a:hover {
         opacity: 0.6;
     }
 }
 
-/* PROJECT IMAGE QUALITY */
 
-.project-image,
-.project-wide .project-image {
-    aspect-ratio: 16 / 9;
-}
+/* REDUCED MOTION */
 
-.project-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    image-rendering: auto;
-    transform: none;
-}
+@media (prefers-reduced-motion: reduce) {
 
-.project-card:hover .project-image img {
-    transform: none;
-}
-
-.project-card.reveal.active {
-    transform: none;
-}
-
-/* NAVIGATION SCROLL */
-
-.section {
-    min-height: 100svh;
-}
-
-.about {
-    align-content: center;
-}
-
-
-.hero-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-}
-
-.hero-image::before {
-    content: none;
-}
-
-@media (min-width: 701px) and (max-width: 1100px) {
-    .hero::after {
-        height: 280px;
+    html {
+        scroll-behavior: auto;
     }
-}
 
-.hero::after {
-    height: calc(clamp(300px, 45vw, 750px) * 0.64);
-    clip-path: polygon(
-        0 65%,
-        21% 40%,
-        64% 28%,
-        100% 5%,
-        100% 100%,
-        0 100%
-    );
-    z-index: 0;
-}
-
-@media (max-width: 700px) {
-    .hero::after {
-        height: 205px;
+    .navbar,
+    .hero-line > span,
+    .hero-heading p,
+    .hero-image,
+    .hero-caption {
+        animation: none;
     }
-}
 
-.hero-line {
-    padding-right: 0.1em;
-}
-
-
-
-.hero-heading h1 {
-    letter-spacing: -0.045em;
-    overflow: visible;
-}
-
-.hero-line {
-    padding-right: 0.2em;
-    margin-right: -0.2em;
-}
-
-.hero-line > span {
-    padding-right: 0.2em;
-    overflow: visible;
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }

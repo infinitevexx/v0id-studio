@@ -89,31 +89,10 @@ revealElements.forEach((element) => {
     revealObserver.observe(element);
 });
 
-// NAVIGATION SCROLL
+// FOOTER YEAR
 
+const yearElement = document.getElementById("year");
 
-
-document.querySelectorAll(".nav-links a").forEach((link) => {
-    link.addEventListener("click", (event) => {
-        event.preventDefault();
-
-        const section = document.querySelector(
-            link.getAttribute("href")
-        );
-
-        if (!section) return;
-
-        const sectionTop =
-            section.getBoundingClientRect().top + window.scrollY;
-
-        const offset = Math.max(
-            0,
-            (window.innerHeight - section.offsetHeight) / 2
-        );
-
-        window.scrollTo({
-            top: sectionTop - offset,
-            behavior: "smooth"
-        });
-    });
-});
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
