@@ -401,39 +401,140 @@ button {
 
 /* ABOUT */
 
-.about {
+/* Heading style shared by About, Process and Common questions */
+.large-title {
+    margin-top: 15px;
+    font-size: clamp(36px, 5vw, 84px);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+}
+
+/* Slash drawn inside the zero of V0ID (the font has no slashed zero) */
+.zero {
+    position: relative;
+    display: inline-block;
+}
+
+.zero::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0.085em;
+    height: 0.4em;
+    background: currentColor;
+    transform: translate(-50%, -50%) rotate(28deg);
+}
+
+.about,
+.faq {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-content: center;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 28px 64px;
+    min-height: 0;
     border-top: 1px solid #252525;
 }
 
-.about-content h3 {
-    font-size: clamp(30px, 4vw, 60px);
-    letter-spacing: -0.05em;
-    margin-bottom: 30px;
+/* Lines the text up with the headings, below the small labels */
+.about-content,
+.faq-list {
+    padding-top: 30px;
 }
 
 .about-content p {
-    font-size: clamp(18px, 2vw, 26px);
-    line-height: 1.6;
-    color: #aaa;
-    margin-bottom: 25px;
+    color: #d0d0d0;
+    font-size: 20px;
+    line-height: 1.5;
 }
 
-.skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 40px;
+.about-content p + p {
+    margin-top: 16px;
 }
 
-.skills span {
-    padding: 12px 20px;
-    border: 1px solid #444;
-    border-radius: 50px;
-    font-size: 14px;
+
+/* PROCESS */
+
+.process {
+    min-height: 0;
+    background: var(--white);
+    color: var(--black);
+}
+
+.process .section-label {
+    color: #666;
+}
+
+.process-intro {
+    max-width: 32em;
+    margin-top: 20px;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.process-steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px clamp(24px, 3vw, 48px);
+    margin-top: clamp(40px, 7vh, 72px);
+}
+
+.process-steps h3 {
+    margin-bottom: 10px;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.process-steps p {
+    color: #333;
+    font-size: 18px;
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+
+/* COMMON QUESTIONS */
+
+.faq {
+    border-top: 0;
+}
+
+.faq-list {
+    padding-top: 16px;
+}
+
+.faq summary {
+    padding: 14px 0 14px 22px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-indent: -22px;
+    cursor: pointer;
+}
+
+.faq summary::marker {
+    color: var(--gray);
+}
+
+.faq summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.faq summary:focus-visible {
+    outline: 2px solid var(--white);
+}
+
+.faq details p {
+    max-width: 32em;
+    padding: 0 0 20px 22px;
+    color: #d0d0d0;
+    font-size: 18px;
+    line-height: 1.5;
+    text-wrap: pretty;
 }
 
 
@@ -671,13 +772,18 @@ button {
         gap: 35px 20px;
     }
 
-    .about {
+    .about,
+    .faq {
         grid-template-columns: minmax(0, 1fr);
-        gap: 30px;
     }
 
-    .about .section-heading {
-        margin-bottom: 0;
+    .about-content,
+    .faq-list {
+        padding-top: 0;
+    }
+
+    .process-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .service {
@@ -831,23 +937,22 @@ button {
         height: 42px;
     }
 
-    .about-content h3 {
-        font-size: 32px;
-        margin-bottom: 20px;
+    .large-title {
+        font-size: clamp(34px, 9.4vw, 60px);
     }
 
-    .about-content p {
+    .about-content p,
+    .process-intro {
+        font-size: 18px;
+    }
+
+    .process-steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .process-steps p,
+    .faq details p {
         font-size: 17px;
-    }
-
-    .skills {
-        gap: 8px;
-        margin-top: 25px;
-    }
-
-    .skills span {
-        font-size: 12px;
-        padding: 10px 15px;
     }
 
     .service {
@@ -998,6 +1103,36 @@ button {
 
 .project-card.reveal.active {
     transform: none;
+}
+
+/* About, Process and Questions: label first, then heading, then the text.
+   Labels need display: block, because transforms do not work on inline text. */
+.section-label.reveal {
+    display: block;
+}
+
+.large-title.reveal {
+    transition-delay: 0.1s;
+}
+
+.about-content.reveal,
+.process-intro.reveal {
+    transition-delay: 0.25s;
+}
+
+/* The questions follow each other */
+.faq details.reveal:nth-child(2) { transition-delay: 0.1s; }
+.faq details.reveal:nth-child(3) { transition-delay: 0.2s; }
+.faq details.reveal:nth-child(4) { transition-delay: 0.3s; }
+.faq details.reveal:nth-child(5) { transition-delay: 0.4s; }
+
+/* The four steps appear from left to right. On phones they are stacked,
+   so each one simply appears as you reach it. */
+@media (min-width: 701px) {
+    .process-steps li.reveal:nth-child(1) { transition-delay: 0.2s; }
+    .process-steps li.reveal:nth-child(2) { transition-delay: 0.4s; }
+    .process-steps li.reveal:nth-child(3) { transition-delay: 0.6s; }
+    .process-steps li.reveal:nth-child(4) { transition-delay: 0.8s; }
 }
 
 

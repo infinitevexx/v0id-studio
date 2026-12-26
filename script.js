@@ -70,7 +70,9 @@ contactForm.addEventListener("submit", async (event) => {
 // SCROLL REVEAL
 
 const revealElements = document.querySelectorAll(
-    ".section-heading, .project-card, .about-content, .service, .contact-layout, .footer-top"
+    ".section-heading, .project-card, .about-content, .service, .contact-layout, .footer-top, " +
+    ".section > .section-label, .about .section-label, .faq .section-label, " +
+    ".large-title, .process-intro, .process-steps li, .faq details"
 );
 
 const revealObserver = new IntersectionObserver((entries) => {
