@@ -13,7 +13,7 @@ section, the services on offer and a contact form.
 1. **Hero** — large wordmark, short intro, portrait with a "Book now" button that leads to the contact form.
 2. **Portfolio** — six project cards. Each whole card opens the live project in a new tab.
 3. **About** — short introduction.
-4. **Services** — Web Design, Front-End Development, Landing Pages, Responsive Websites.
+4. **Services** — Web Design, Front-End Development, Landing Pages, Responsive Websites and AI Assistant Integration.
 5. **Process** — how a project works, in four steps.
 6. **Common questions** — five questions that open and close.
 7. **Contact** — form for name, email, project type, budget and message.
