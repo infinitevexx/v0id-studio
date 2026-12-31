@@ -5,13 +5,13 @@
 Live site: **[v0id-studio.com](https://v0id-studio.com/)**
 
 V0ID STUDIO is the one-page portfolio of Nikoleta, a front-end developer based in
-Vilnius and available worldwide. It presents five independent projects, an about
+Vilnius and available worldwide. It presents six independent projects, an about
 section, the services on offer and a contact form.
 
 ## Sections
 
 1. **Hero** — large wordmark, short intro, portrait with a "Book now" button that leads to the contact form.
-2. **Portfolio** — five project cards. Each whole card opens the live project in a new tab.
+2. **Portfolio** — six project cards. Each whole card opens the live project in a new tab.
 3. **About** — short introduction.
 4. **Services** — Web Design, Front-End Development, Landing Pages, Responsive Websites.
 5. **Process** — how a project works, in four steps.
@@ -60,6 +60,7 @@ V0ID Studio/
 | 03 | VALOIR | Fashion concept store | [Visit](https://infinitevexx.github.io/valoir-store/) | [Read](projects/valoir-store/README.md) |
 | 04 | NØIR MOTORS | Interactive automotive website | [Visit](https://infinitevexx.github.io/NOIR-Motors/) | [Read](projects/noir-motors/README.md) |
 | 05 | YŪGEN | Aesthetic clinic | [Visit](https://infinitevexx.github.io/yugen-clinic/) | [Read](projects/yugen-clinic/README.md) |
+| 06 | VOID BEAUTY | AI salon assistant | [Visit](https://salon-worker.v0idstudio.workers.dev/) | [Read](projects/void-beauty/README.md) |
 
 ## Getting started
 
