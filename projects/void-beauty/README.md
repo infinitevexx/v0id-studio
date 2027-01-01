@@ -1,6 +1,7 @@
 # VOID BEAUTY — AI Salon Assistant
 
-Live site: [salon-worker.v0idstudio.workers.dev](https://salon-worker.v0idstudio.workers.dev/)
+Live site: [salon-worker.v0idstudio.workers.dev](https://salon-worker.v0idstudio.workers.dev/) ·
+Code: [github.com/infinitevexx/void-beauty](https://github.com/infinitevexx/void-beauty)
 
 ## Overview
 
