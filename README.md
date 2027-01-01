@@ -60,7 +60,7 @@ V0ID Studio/
 | 03 | VALOIR | Fashion concept store | [Visit](https://infinitevexx.github.io/valoir-store/) | [Read](projects/valoir-store/README.md) |
 | 04 | NØIR MOTORS | Interactive automotive website | [Visit](https://infinitevexx.github.io/NOIR-Motors/) | [Read](projects/noir-motors/README.md) |
 | 05 | YŪGEN | Aesthetic clinic | [Visit](https://infinitevexx.github.io/yugen-clinic/) | [Read](projects/yugen-clinic/README.md) |
-| 06 | VOID BEAUTY | AI salon assistant | [Visit](https://salon-worker.v0idstudio.workers.dev/) | [Read](projects/void-beauty/README.md) |
+| 06 | VOID BEAUTY | Salon website with AI assistant (EN / LT) | [Visit](https://salon-worker.v0idstudio.workers.dev/) | [Read](projects/void-beauty/README.md) |
 
 ## Getting started
 
